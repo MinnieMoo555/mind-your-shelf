@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://openlibrary.org https://www.googleapis.com; media-src blob:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mood Library</title>
+<title>Mind Your Shelf</title>
 <style>
 :root{--paper:#eef1ee;--ink:#1c2a2e;--muted:#5b6b6e;--spruce:#1f4a44;--slip:#fbfaf5;--line:#c9d2cd;--ochre:#b9822b;--bad:#9b2c2c}
 *{box-sizing:border-box}
@@ -59,7 +59,7 @@ select{font:inherit;padding:6px 8px;border:2px solid var(--ink);background:#fff;
 </head>
 <body>
 <div class="wrap">
-<h1>Mood Library</h1>
+<h1>Mind Your Shelf</h1>
 <p class="sub">Scan a book's barcode, then filter your shelves by mood.</p>
 
 <div class="slip">
@@ -420,7 +420,7 @@ $("impFile").addEventListener("change", async e => {
     const have = new Set(books.map(b => b.isbn).filter(Boolean));
     const fresh = list.filter(b => !b.isbn || !have.has(b.isbn));
     books = fresh.concat(books); save(); render(); say("Imported " + fresh.length + " books.");
-  } catch { say("That file is not a valid Mood Library backup.", true); }
+  } catch { say("That file is not a valid Mind Your Shelf backup.", true); }
   e.target.value = "";
 });
 
